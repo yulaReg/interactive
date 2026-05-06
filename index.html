@@ -1,0 +1,489 @@
+html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>налоговый консультант · тест-тренажер</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(145deg, #f4f9ff 0%, #e9f2fc 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      margin: 0;
+    }
+
+    .trainer {
+      max-width: 750px;
+      width: 100%;
+      background-color: #ffffff;
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 45px rgba(0, 20, 40, 0.08), 0 8px 18px rgba(0, 32, 64, 0.04);
+      padding: 2.2rem 2rem 2.5rem;
+      transition: all 0.2s ease;
+      border: 1px solid rgba(149, 202, 250, 0.25);
+      backdrop-filter: blur(2px);
+    }
+
+    .progress-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      font-weight: 500;
+      color: #1e3b5c;
+      letter-spacing: 0.3px;
+      background: #f0f7ff;
+      padding: 0.65rem 1.3rem;
+      border-radius: 100px;
+      border: 1px solid #cbe2fe;
+      font-size: 0.95rem;
+    }
+
+    .question-box {
+      margin-bottom: 2rem;
+    }
+
+    .question-text {
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: #0b2a44;
+      margin-bottom: 1.8rem;
+      letter-spacing: -0.2px;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .option {
+      border: 2px solid #95CAFA;
+      border-radius: 1.3rem;
+      padding: 1rem 1.4rem;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #103a5c;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      letter-spacing: 0.1px;
+      box-shadow: 0 2px 6px rgba(149, 202, 250, 0.15);
+    }
+
+    .option:hover {
+      border-color: #5aa9e6;
+      background: #f6fcff;
+      box-shadow: 0 6px 14px rgba(89, 160, 230, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .option.selected {
+      border-color: #1e6eb5;
+      background: #ecf5fd;
+      box-shadow: 0 0 0 2px rgba(30, 110, 181, 0.3);
+    }
+
+    .option.correct-highlight {
+      border-color: #2b7a4b;
+      background: #e9f6ef;
+      color: #0b3d21;
+      box-shadow: 0 0 0 2px rgba(43, 122, 75, 0.3);
+    }
+
+    .option.wrong-highlight {
+      border-color: #c93a3a;
+      background: #fef0f0;
+      color: #6d1a1a;
+      box-shadow: 0 0 0 2px rgba(201, 58, 58, 0.3);
+    }
+
+    .option-marker {
+      font-weight: 600;
+      margin-right: 0.3rem;
+      color: #1d4c7c;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 2.2rem;
+    }
+
+    .btn {
+      background: white;
+      border: 1.5px solid #95CAFA;
+      border-radius: 3rem;
+      padding: 0.8rem 2rem;
+      font-weight: 600;
+      font-size: 1rem;
+      font-family: inherit;
+      color: #0b304f;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.25s;
+      letter-spacing: 0.3px;
+      box-shadow: 0 4px 10px rgba(149, 202, 250, 0.3);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+    }
+
+    .btn-primary {
+      background: #0b2f4f;
+      border-color: #0b2f4f;
+      color: white;
+      box-shadow: 0 8px 16px rgba(9, 47, 81, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: #124372;
+      border-color: #124372;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      pointer-events: none;
+      filter: grayscale(0.2);
+    }
+
+    .explanation-panel {
+      margin-top: 1.8rem;
+      padding: 1.2rem 1.5rem;
+      border-radius: 1.5rem;
+      background: #f3f9fe;
+      border-left: 5px solid #95CAFA;
+      color: #153e5e;
+      font-weight: 500;
+      display: none;
+      animation: fadeSlide 0.25s ease;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.02);
+    }
+
+    .result-screen {
+      text-align: center;
+      padding: 1.2rem 0 0.8rem;
+    }
+
+    .result-message {
+      font-size: 1.7rem;
+      font-weight: 600;
+      margin: 1.2rem 0 0.8rem;
+      color: #0f3557;
+    }
+
+    .restart-btn {
+      margin-top: 1.5rem;
+    }
+
+    @keyframes fadeSlide {
+      0% { opacity: 0.6; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 500px) {
+      .trainer {
+        padding: 1.8rem 1.2rem;
+      }
+      .question-text {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="trainer" id="trainerApp">
+    <!-- динамическая область рендеринга -->
+  </div>
+
+  <script>
+    (function() {
+      const questions = [
+        {
+          id: 0,
+          text: "1. В каком случае клиент сможет взыскать убытки с налогового консультанта?",
+          options: [
+            { letter: "А", text: "Если ему не понравился стиль ответа консультанта" },
+            { letter: "Б", text: "Если он считает, что консультант «недостаточно профессионален»" },
+            { letter: "В", text: "Если он доказал, что ошибочные разъяснения консультанта привели к доначислению налогов, пеней и штрафов" },
+            { letter: "Г", text: "Если консультант дал разные ответы разным клиентам" }
+          ],
+          correct: "В",
+          explanation: "✅ Правильный ответ В. Для взыскания убытков нужна доказанная причинно-следственная связь между ошибочной консультацией и реальными финансовыми потерями (доначисления, пени, штрафы)."
+        },
+        {
+          id: 1,
+          text: "2. К какой ответственности может быть привлечён внешний налоговый консультант по договору возмездного оказания услуг?",
+          options: [
+            { letter: "А", text: "Только к уголовной ответственности" },
+            { letter: "Б", text: "Только к дисциплинарной ответственности" },
+            { letter: "В", text: "К гражданско‑правовой ответственности за нарушение условий договора" },
+            { letter: "Г", text: "К административной ответственности как единственный вид" }
+          ],
+          correct: "В",
+          explanation: "✅ Правильный ответ В. Внешний консультант действует в рамках гражданско-правового договора, поэтому основная ответственность — гражданско-правовая за неисполнение или ненадлежащее исполнение обязательств."
+        },
+        {
+          id: 2,
+          text: "3. Что входит в обязанность налогового консультанта по договору ГК РФ?",
+          options: [
+            { letter: "А", text: "Обеспечить клиенту 100% отсутствие споров с налоговой" },
+            { letter: "Б", text: "Оказать услуги в срок, в полном объёме и надлежащего качества" },
+            { letter: "В", text: "Оплатить налоги за клиента в случае доначисления" },
+            { letter: "Г", text: "Гарантировать отсутствие проверок со стороны ФНС" }
+          ],
+          correct: "Б",
+          explanation: "✅ Правильный ответ Б. По договору ГК РФ консультант обязуется оказать услуги качественно и в срок, но не может гарантировать абсолютное отсутствие налоговых рисков или проверок."
+        },
+        {
+          id: 3,
+          text: "4. Какой вид ответственности может применить работодатель к внутреннему налоговому консультанту за нарушение трудовых обязанностей?",
+          options: [
+            { letter: "А", text: "Уголовную ответственность" },
+            { letter: "Б", text: "Административную ответственность по ст. 15.5 КоАП" },
+            { letter: "В", text: "Дисциплинарную ответственность (замечание, выговор, увольнение)" },
+            { letter: "Г", text: "Гражданско‑правовую ответственность к коллективу" }
+          ],
+          correct: "В",
+          explanation: "✅ Правильный ответ В. Внутренний консультант — работник, и за нарушение трудовых обязанностей работодатель применяет дисциплинарные взыскания по ТК РФ."
+        },
+        {
+          id: 4,
+          text: "5. За какие действия налогового консультанта могут привлечь по ст. 199 УК РФ?",
+          options: [
+            { letter: "А", text: "За предоставление клиенту популярной налоговой литературы" },
+            { letter: "Б", text: "За оказание консультаций по вопросам налоговой оптимизации, направленным на уклонение от уплаты налогов" },
+            { letter: "В", text: "За разъяснения налогового законодательства в рамках официальных писем" },
+            { letter: "Г", text: "За ведение бухгалтерского учёта в обычном порядке" }
+          ],
+          correct: "Б",
+          explanation: "✅ Правильный ответ Б. Уголовная ответственность по ст. 199 УК РФ наступает за соучастие в уклонении от уплаты налогов, в том числе путем предоставления преступных схем."
+        },
+        {
+          id: 5,
+          text: "6. Что должен доказать клиент, чтобы привлечь налогового консультанта к ответственности за убытки?",
+          options: [
+            { letter: "А", text: "Наличие жалоб от других клиентов" },
+            { letter: "Б", text: "Факт неправомерного поведения консультанта, размер убытков и связь между рекомендацией консультанта и доначислением налогов" },
+            { letter: "В", text: "Только то, что консультант работает не в первый год" },
+            { letter: "Г", text: "Только то, что консультант не имеет высшего образования" }
+          ],
+          correct: "Б",
+          explanation: "✅ Правильный ответ Б. Необходимо доказать состав гражданского правонарушения: противоправное поведение, размер убытков и прямую причинно-следственную связь."
+        }
+      ];
+
+      const app = document.getElementById('trainerApp');
+
+      // Состояние
+      let currentQuestionIndex = 0;
+      let userAnswers = new Array(questions.length).fill(null); 
+      let revealed = false;          // показано ли пояснение для текущего вопроса
+      let quizCompleted = false;
+
+      function resetState() {
+        currentQuestionIndex = 0;
+        userAnswers = new Array(questions.length).fill(null);
+        revealed = false;
+        quizCompleted = false;
+        render();
+      }
+
+      // подсчет правильных
+      function calculateScore() {
+        let correctCount = 0;
+        userAnswers.forEach((answer, idx) => {
+          if (answer && answer === questions[idx].correct) correctCount++;
+        });
+        return correctCount;
+      }
+
+      function allQuestionsAnswered() {
+        return userAnswers.every(ans => ans !== null);
+      }
+
+      function handleOptionSelect(questionId, letter) {
+        if (quizCompleted) return;
+        // если уже revealed (пояснение показано) – не меняем выбор
+        if (revealed) return;
+
+        // Обновляем ответ
+        userAnswers[questionId] = letter;
+        render();
+      }
+
+      function handleCheck() {
+        if (quizCompleted) return;
+        const currentQ = questions[currentQuestionIndex];
+        const selected = userAnswers[currentQuestionIndex];
+        if (!selected) {
+          alert("Пожалуйста, выберите вариант ответа.");
+          return;
+        }
+        // Показываем пояснение
+        revealed = true;
+        render();
+      }
+
+      function handleNext() {
+        if (quizCompleted) return;
+        if (!revealed) {
+          // если пытаются нажать далее без проверки
+          alert("Сначала нажмите «Проверить».");
+          return;
+        }
+
+        // Переход к следующему вопросу или завершение
+        if (currentQuestionIndex < questions.length - 1) {
+          currentQuestionIndex++;
+          revealed = false;
+          render();
+        } else {
+          // все вопросы пройдены, покажем результат
+          finishQuiz();
+        }
+      }
+
+      function finishQuiz() {
+        quizCompleted = true;
+        revealed = false; // неактуально
+        render();
+      }
+
+      function restartQuiz() {
+        resetState();
+      }
+
+      // Определяем хороший результат (например, >=4 из 6)
+      function isGoodResult() {
+        return calculateScore() >= 4;
+      }
+
+      // ---- Рендеринг ----
+      function render() {
+        if (quizCompleted) {
+          renderResultScreen();
+          return;
+        }
+
+        const q = questions[currentQuestionIndex];
+        const selectedAnswer = userAnswers[currentQuestionIndex];
+        const correctLetter = q.correct;
+
+        let optionsHtml = '';
+        q.options.forEach(opt => {
+          let optionClass = 'option';
+          // Определяем классы для подсветки, только если revealed = true
+          if (revealed && selectedAnswer) {
+            if (opt.letter === correctLetter) {
+              optionClass += ' correct-highlight';
+            } else if (opt.letter === selectedAnswer && opt.letter !== correctLetter) {
+              optionClass += ' wrong-highlight';
+            }
+          }
+
+          // выделяем выбранный вариант до проверки
+          if (!revealed && selectedAnswer === opt.letter) {
+            optionClass += ' selected';
+          } else if (revealed && selectedAnswer === opt.letter && opt.letter === correctLetter) {
+            // уже добавлен correct-highlight, но оставим selected для совместимости (не мешает)
+          }
+
+          optionsHtml += `
+            <div class="${optionClass}" data-letter="${opt.letter}" data-question="${q.id}">
+              <span class="option-marker">${opt.letter}</span> ${opt.text}
+            </div>
+          `;
+        });
+
+        const progressText = `Вопрос ${currentQuestionIndex+1} из ${questions.length}`;
+        const checkDisabled = revealed ? true : false;
+        const nextDisabled = !revealed;
+
+        const html = `
+          <div class="progress-pill">
+            <span>${progressText}</span>
+            <span>📋</span>
+          </div>
+          <div class="question-box">
+            <div class="question-text">${q.text}</div>
+            <div class="options-grid" id="optionsContainer">
+              ${optionsHtml}
+            </div>
+          </div>
+          <div class="action-buttons">
+            <button class="btn btn-primary" id="checkBtn" ${checkDisabled ? 'disabled' : ''}>🔍 Проверить</button>
+            <button class="btn" id="nextBtn" ${nextDisabled ? 'disabled' : ''}>Далее →</button>
+          </div>
+          <div class="explanation-panel" id="explanationPanel" style="display: ${revealed ? 'block' : 'none'};">
+            ${q.explanation}
+          </div>
+        `;
+
+        app.innerHTML = html;
+
+        // Привязываем события
+        document.querySelectorAll('.option').forEach(optEl => {
+          optEl.addEventListener('click', function(e) {
+            const letter = this.dataset.letter;
+            const questionId = parseInt(this.dataset.question, 10);
+            handleOptionSelect(questionId, letter);
+          });
+        });
+
+        document.getElementById('checkBtn')?.addEventListener('click', handleCheck);
+        document.getElementById('nextBtn')?.addEventListener('click', handleNext);
+      }
+
+      function renderResultScreen() {
+        const total = questions.length;
+        const correctCount = calculateScore();
+        const good = isGoodResult();
+        const message = good ? '🎉 Отлично, вы молодец!' : '📘 Можно лучше — попробуйте заново';
+        const subMessage = good
+          ? `Вы правильно ответили на ${correctCount} из ${total} вопросов.`
+          : `Верных ответов: ${correctCount} из ${total}. Не расстраивайтесь, повторите материал.`;
+
+        const html = `
+          <div class="result-screen">
+            <div style="font-size: 2.5rem; margin-bottom:0.3rem;">${good ? '🏆' : '🌱'}</div>
+            <div class="result-message">${message}</div>
+            <p style="color: #294b66; margin: 0.5rem 0 1.8rem; font-weight: 500;">${subMessage}</p>
+            <button class="btn btn-primary restart-btn" id="restartBtn">
+              ${good ? '🔄 Пройти заново' : '🔁 Начать заново'}
+            </button>
+          </div>
+        `;
+
+        app.innerHTML = html;
+        document.getElementById('restartBtn')?.addEventListener('click', restartQuiz);
+      }
+
+      // старт
+      resetState();
+    })();
+  </script>
+</body>
+</html>
