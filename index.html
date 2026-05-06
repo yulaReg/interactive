@@ -1,4 +1,3 @@
-html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -169,19 +168,6 @@ html
       filter: grayscale(0.2);
     }
 
-    .explanation-panel {
-      margin-top: 1.8rem;
-      padding: 1.2rem 1.5rem;
-      border-radius: 1.5rem;
-      background: #f3f9fe;
-      border-left: 5px solid #95CAFA;
-      color: #153e5e;
-      font-weight: 500;
-      display: none;
-      animation: fadeSlide 0.25s ease;
-      box-shadow: 0 5px 12px rgba(0,0,0,0.02);
-    }
-
     .result-screen {
       text-align: center;
       padding: 1.2rem 0 0.8rem;
@@ -230,32 +216,29 @@ html
             { letter: "В", text: "Если он доказал, что ошибочные разъяснения консультанта привели к доначислению налогов, пеней и штрафов" },
             { letter: "Г", text: "Если консультант дал разные ответы разным клиентам" }
           ],
-          correct: "В",
-          explanation: "✅ Правильный ответ В. Для взыскания убытков нужна доказанная причинно-следственная связь между ошибочной консультацией и реальными финансовыми потерями (доначисления, пени, штрафы)."
+          correct: "В"
         },
         {
           id: 1,
-          text: "2. К какой ответственности может быть привлечён внешний налоговый консультант по договору возмездного оказания услуг?",
+          text: "2. К какой ответственности может быть привлечен внешний налоговый консультант по договору возмездного оказания услуг?",
           options: [
             { letter: "А", text: "Только к уголовной ответственности" },
             { letter: "Б", text: "Только к дисциплинарной ответственности" },
-            { letter: "В", text: "К гражданско‑правовой ответственности за нарушение условий договора" },
+            { letter: "В", text: "К гражданско-правовой ответственности за нарушение условий договора" },
             { letter: "Г", text: "К административной ответственности как единственный вид" }
           ],
-          correct: "В",
-          explanation: "✅ Правильный ответ В. Внешний консультант действует в рамках гражданско-правового договора, поэтому основная ответственность — гражданско-правовая за неисполнение или ненадлежащее исполнение обязательств."
+          correct: "В"
         },
         {
           id: 2,
           text: "3. Что входит в обязанность налогового консультанта по договору ГК РФ?",
           options: [
             { letter: "А", text: "Обеспечить клиенту 100% отсутствие споров с налоговой" },
-            { letter: "Б", text: "Оказать услуги в срок, в полном объёме и надлежащего качества" },
+            { letter: "Б", text: "Оказать услуги в срок, в полном объеме и надлежащего качества" },
             { letter: "В", text: "Оплатить налоги за клиента в случае доначисления" },
             { letter: "Г", text: "Гарантировать отсутствие проверок со стороны ФНС" }
           ],
-          correct: "Б",
-          explanation: "✅ Правильный ответ Б. По договору ГК РФ консультант обязуется оказать услуги качественно и в срок, но не может гарантировать абсолютное отсутствие налоговых рисков или проверок."
+          correct: "Б"
         },
         {
           id: 3,
@@ -264,10 +247,9 @@ html
             { letter: "А", text: "Уголовную ответственность" },
             { letter: "Б", text: "Административную ответственность по ст. 15.5 КоАП" },
             { letter: "В", text: "Дисциплинарную ответственность (замечание, выговор, увольнение)" },
-            { letter: "Г", text: "Гражданско‑правовую ответственность к коллективу" }
+            { letter: "Г", text: "Гражданско-правовую ответственность к коллективу" }
           ],
-          correct: "В",
-          explanation: "✅ Правильный ответ В. Внутренний консультант — работник, и за нарушение трудовых обязанностей работодатель применяет дисциплинарные взыскания по ТК РФ."
+          correct: "В"
         },
         {
           id: 4,
@@ -276,10 +258,9 @@ html
             { letter: "А", text: "За предоставление клиенту популярной налоговой литературы" },
             { letter: "Б", text: "За оказание консультаций по вопросам налоговой оптимизации, направленным на уклонение от уплаты налогов" },
             { letter: "В", text: "За разъяснения налогового законодательства в рамках официальных писем" },
-            { letter: "Г", text: "За ведение бухгалтерского учёта в обычном порядке" }
+            { letter: "Г", text: "За ведение бухгалтерского учета в обычном порядке" }
           ],
-          correct: "Б",
-          explanation: "✅ Правильный ответ Б. Уголовная ответственность по ст. 199 УК РФ наступает за соучастие в уклонении от уплаты налогов, в том числе путем предоставления преступных схем."
+          correct: "Б"
         },
         {
           id: 5,
@@ -290,17 +271,15 @@ html
             { letter: "В", text: "Только то, что консультант работает не в первый год" },
             { letter: "Г", text: "Только то, что консультант не имеет высшего образования" }
           ],
-          correct: "Б",
-          explanation: "✅ Правильный ответ Б. Необходимо доказать состав гражданского правонарушения: противоправное поведение, размер убытков и прямую причинно-следственную связь."
+          correct: "Б"
         }
       ];
 
       const app = document.getElementById('trainerApp');
 
-      // Состояние
       let currentQuestionIndex = 0;
-      let userAnswers = new Array(questions.length).fill(null); 
-      let revealed = false;          // показано ли пояснение для текущего вопроса
+      let userAnswers = new Array(questions.length).fill(null);
+      let revealed = false;
       let quizCompleted = false;
 
       function resetState() {
@@ -311,7 +290,6 @@ html
         render();
       }
 
-      // подсчет правильных
       function calculateScore() {
         let correctCount = 0;
         userAnswers.forEach((answer, idx) => {
@@ -320,29 +298,21 @@ html
         return correctCount;
       }
 
-      function allQuestionsAnswered() {
-        return userAnswers.every(ans => ans !== null);
-      }
-
       function handleOptionSelect(questionId, letter) {
         if (quizCompleted) return;
-        // если уже revealed (пояснение показано) – не меняем выбор
         if (revealed) return;
 
-        // Обновляем ответ
         userAnswers[questionId] = letter;
         render();
       }
 
       function handleCheck() {
         if (quizCompleted) return;
-        const currentQ = questions[currentQuestionIndex];
         const selected = userAnswers[currentQuestionIndex];
         if (!selected) {
           alert("Пожалуйста, выберите вариант ответа.");
           return;
         }
-        // Показываем пояснение
         revealed = true;
         render();
       }
@@ -350,25 +320,22 @@ html
       function handleNext() {
         if (quizCompleted) return;
         if (!revealed) {
-          // если пытаются нажать далее без проверки
           alert("Сначала нажмите «Проверить».");
           return;
         }
 
-        // Переход к следующему вопросу или завершение
         if (currentQuestionIndex < questions.length - 1) {
           currentQuestionIndex++;
           revealed = false;
           render();
         } else {
-          // все вопросы пройдены, покажем результат
           finishQuiz();
         }
       }
 
       function finishQuiz() {
         quizCompleted = true;
-        revealed = false; // неактуально
+        revealed = false;
         render();
       }
 
@@ -376,12 +343,10 @@ html
         resetState();
       }
 
-      // Определяем хороший результат (например, >=4 из 6)
       function isGoodResult() {
         return calculateScore() >= 4;
       }
 
-      // ---- Рендеринг ----
       function render() {
         if (quizCompleted) {
           renderResultScreen();
@@ -395,7 +360,6 @@ html
         let optionsHtml = '';
         q.options.forEach(opt => {
           let optionClass = 'option';
-          // Определяем классы для подсветки, только если revealed = true
           if (revealed && selectedAnswer) {
             if (opt.letter === correctLetter) {
               optionClass += ' correct-highlight';
@@ -404,11 +368,8 @@ html
             }
           }
 
-          // выделяем выбранный вариант до проверки
           if (!revealed && selectedAnswer === opt.letter) {
             optionClass += ' selected';
-          } else if (revealed && selectedAnswer === opt.letter && opt.letter === correctLetter) {
-            // уже добавлен correct-highlight, но оставим selected для совместимости (не мешает)
           }
 
           optionsHtml += `
@@ -437,14 +398,10 @@ html
             <button class="btn btn-primary" id="checkBtn" ${checkDisabled ? 'disabled' : ''}>🔍 Проверить</button>
             <button class="btn" id="nextBtn" ${nextDisabled ? 'disabled' : ''}>Далее →</button>
           </div>
-          <div class="explanation-panel" id="explanationPanel" style="display: ${revealed ? 'block' : 'none'};">
-            ${q.explanation}
-          </div>
         `;
 
         app.innerHTML = html;
 
-        // Привязываем события
         document.querySelectorAll('.option').forEach(optEl => {
           optEl.addEventListener('click', function(e) {
             const letter = this.dataset.letter;
@@ -481,7 +438,6 @@ html
         document.getElementById('restartBtn')?.addEventListener('click', restartQuiz);
       }
 
-      // старт
       resetState();
     })();
   </script>
